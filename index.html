@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدرنیته و معمای مشروعیت | جلسه اول</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray: #64748b;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .subtitle {
+            color: var(--gray);
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: 500;
+        }
+        
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .tab-btn {
+            flex: 1 1 auto;
+            min-width: 120px;
+            padding: 12px 20px;
+            border: none;
+            background: white;
+            color: var(--gray);
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.3);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--primary);
+            margin: 30px 0 20px 0;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        h3 {
+            font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+            color: var(--secondary);
+            margin: 25px 0 15px 0;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: #334155;
+            font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 20px;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding: 20px 20px 20px 60px;
+            margin-bottom: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .timeline-item:hover {
+            transform: translateX(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: 10px;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+        
+        .timeline-item.positive::before {
+            border-color: var(--success);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+        
+        .timeline-item.negative::before {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+        }
+        
+        .timeline-year {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        /* Race Animation */
+        .race-container {
+            position: relative;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+            padding: 40px 20px;
+            border-radius: 20px;
+            margin: 30px 0;
+            overflow: hidden;
+            min-height: 300px;
+        }
+        
+        .race-track {
+            position: relative;
+            height: 80px;
+            background: #cbd5e1;
+            border-radius: 10px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .race-line {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: white;
+        }
+        
+        .race-line:nth-child(1) { right: 25%; }
+        .race-line:nth-child(2) { right: 50%; }
+        .race-line:nth-child(3) { right: 75%; }
+        
+        .racer {
+            position: absolute;
+            font-size: 3rem;
+            transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .rabbit {
+            right: 10%;
+            top: 40%;
+        }
+        
+        .hedgehog-start {
+            right: 10%;
+            top: 20%;
+        }
+        
+        .hedgehog-end {
+            right: 85%;
+            top: 20%;
+            opacity: 0;
+        }
+        
+        .hedgehog-end.visible {
+            opacity: 1;
+        }
+        
+        .race-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .race-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+        
+        .race-message {
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 20px;
+            min-height: 30px;
+        }
+        
+        /* Comparison Table */
+        .comparison-table {
+            overflow-x: auto;
+            margin: 30px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+        }
+        
+        tr:hover td {
+            background: #f8fafc;
+        }
+        
+        /* Flashcards */
+        .flashcards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .flashcard {
+            perspective: 1000px;
+            height: 200px;
+            cursor: pointer;
+        }
+        
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .flashcard-front {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .flashcard-back {
+            background: white;
+            transform: rotateY(180deg);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Network Diagram */
+        .network {
+            position: relative;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+            min-height: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .node {
+            position: absolute;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .node.defender {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .node.critic {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+        
+        .node.critic:nth-child(2) { top: 10%; right: 10%; }
+        .node.critic:nth-child(3) { top: 30%; right: 10%; }
+        .node.critic:nth-child(4) { top: 50%; right: 10%; }
+        
+        .connection-line {
+            position: absolute;
+            height: 2px;
+            background: #cbd5e1;
+            transform-origin: right center;
+        }
+        
+        /* Info Cards */
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 5px solid var(--primary);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .info-card.warning {
+            border-right-color: var(--warning);
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.05) 0%, white 100%);
+        }
+        
+        .info-card.success {
+            border-right-color: var(--success);
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.05) 0%, white 100%);
+        }
+        
+        .info-card.danger {
+            border-right-color: var(--danger);
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.05) 0%, white 100%);
+        }
+        
+        /* Equation Box */
+        .equation-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .equation {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .equation-var {
+            color: var(--accent);
+        }
+        
+        /* Lists */
+        ul, ol {
+            margin: 20px 0 20px 30px;
+        }
+        
+        li {
+            margin: 12px 0;
+            line-height: 1.8;
+            font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+        }
+        
+        li strong {
+            color: var(--primary);
+        }
+        
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 5px;
+        }
+        
+        .badge.primary {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+        
+        .badge.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .badge.danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            text-align: center;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+            
+            .timeline-item {
+                padding-right: 50px;
+            }
+            
+            .network {
+                padding: 20px;
+            }
+            
+            .node {
+                position: relative !important;
+                margin: 10px auto !important;
+                top: auto !important;
+                right: auto !important;
+                left: auto !important;
+                transform: none !important;
+            }
+            
+            .race-container {
+                padding: 30px 15px;
+            }
+            
+            .racer {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 مدرنیته و معمای مشروعیت</h1>
+            <p class="subtitle">دکتر زانیار ابراهیمی | جلسه اول: طرح مسئله و مفاهیم بنیادین</p>
+        </header>
+        
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="overview">نمای کلی</button>
+            <button class="tab-btn" data-tab="timeline">تایم‌لاین</button>
+            <button class="tab-btn" data-tab="race">مسابقه</button>
+            <button class="tab-btn" data-tab="concepts">مفاهیم</button>
+            <button class="tab-btn" data-tab="exam">نکات امتحانی</button>
+        </nav>
+        
+        <!-- Overview Section -->
+        <div id="overview" class="content-section active">
+            <h2>📖 درآمد: پرسشی که از دل فاجعه برخاست</h2>
+            
+            <div class="info-card danger">
+                <h3>🔴 زمینه تاریخی</h3>
+                <p>این درس‌گفتار از یک <strong>«ناکامی بزرگ»</strong> در نیمه اول قرن بیستم می‌آید: جنگ‌های جهانی، نظام‌های تمامیت‌خواه (فاشیسم و نازیسم)، و فجایعی مانند هولوکاست.</p>
+                <p><strong>پرسش مرکزی:</strong> چرا کار دوران مدرن به اینجا کشید؟ چه خطایی در مدرنیته بود؟</p>
+            </div>
+            
+            <div class="info-card warning">
+                <h3>⚡ پاسخ منتقدان الهیاتی</h3>
+                <p>گروهی از متفکران معتقدند که مدرنیته از <strong>خاستگاه‌های الهیاتی</strong> خود منحرف شده است. مدرنیته یک <strong>«دوران نامشروع و ناخودآیین»</strong> است که مفاهیم خود را از الهیات دزدیده (غصب کرده) و آن‌ها را تحریف کرده است.</p>
+            </div>
+            
+            <h2>⚔️ طرفین نبرد</h2>
+            
+            <div class="network">
+                <div class="node defender">
+                    🛡️ هانس بلومبرگ<br>
+                    <small>(مدافع مشروعیت)</small>
+                </div>
+                <div class="node critic">
+                    ⚔️ کارل لویت<br>
+                    <small>(آخرت‌شناسی)</small>
+                </div>
+                <div class="node critic">
+                    ⚔️ کارل اشمیت<br>
+                    <small>(الهیات سیاسی)</small>
+                </div>
+                <div class="node critic">
+                    ⚔️ مایکل گیلسپی<br>
+                    <small>(نومینالیسم)</small>
+                </div>
+            </div>
+            
+            <h2>🎯 هدف اصلی دوره</h2>
+            <p>آیا <strong>هانس بلومبرگ</strong> می‌تواند ثابت کند که مدرنیته مشروعیت دارد و می‌تواند روی پای خود بایستد؟ یا اینکه واقعاً مدرنیته چیزی جز تقلید از الهیات نیست؟</p>
+        </div>
+        
+        <!-- Timeline Section -->
+        <div id="timeline" class="content-section">
+            <h2>⏳ تایم‌لاین تحول مفهوم «سکولاریزاسیون»</h2>
+            <p>این واژه یک سفر چهار مرحله‌ای از معنای مثبت تا منفی داشته است:</p>
+            
+            <div class="timeline">
+                <div class="timeline-item positive">
+                    <span class="timeline-year">قرن ۱۶</span>
+                    <h3>وجه کلیسایی (مثبت)</h3>
+                    <p><strong>معنا:</strong> انتقال راهبان از صومعه به جهان (روحانی دنیوی شدن).</p>
+                    <p><strong>ویژگی:</strong> ✅ کاملاً مشروع و با تأیید کلیسا</p>
+                </div>
+                
+                <div class="timeline-item negative">
+                    <span class="timeline-year">۱۶۴۸ - ۱۸۰۳</span>
+                    <h3>وجه حقوقی (سلب مالکیت)</h3>
+                    <p><strong>رویداد کلیدی:</strong> حمله ناپلئون به آلمان و مصادره اموال کلیسا (۱۸۰۳).</p>
+                    <p><strong>تعریف هرمان لوبه:</strong> انتقال اموال کلیسایی به دولت با هدف خلع ید.</p>
+                    <p><strong>ویژگی:</strong> ❌ به معنای غصب، دزدی و تجاوز</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <span class="timeline-year">قرن ۱۹-۲۰</span>
+                    <h3>وجه جامعه‌شناختی (ماکس وبر)</h3>
+                    <p><strong>تحلیل وبر:</strong> اخلاق کار سرمایه‌داری = صورت سکولار زهد پروتستانی.</p>
+                    <p><strong>اضطراب رستگاری:</strong> کالونیست‌ها نمی‌دانستند خدا آن‌ها را برگزیده یا نه، پس با کار شدید و موفقیت مالی (بدون مصرف) خود را آرام می‌کردند.</p>
+                    <p><strong>ویژگی:</strong> 🔄 رویکرد خنثی اما ناخواسته راه را برای منتقدان باز کرد</p>
+                </div>
+                
+                <div class="timeline-item negative">
+                    <span class="timeline-year">قرن ۲۰</span>
+                    <h3>وجه استعاری - تز غصب (منتقدان)</h3>
+                    <p><strong>ادعا:</strong> مدرنیته نه‌تنها اموال مادی، بلکه <strong>اموال فکری</strong> کلیسا را هم دزدیده است!</p>
+                    <p><strong>نمونه‌ها:</strong></p>
+                    <ul>
+                        <li>فلسفه پیشرفت ← آخرت‌شناسی (لویت)</li>
+                        <li>وضعیت استثنایی ← معجزه (اشمیت)</li>
+                        <li>سوژه مدرن ← خدای قادر مطلق (گیلسپی)</li>
+                    </ul>
+                    <p><strong>ویژگی:</strong> ❌❌ کاملاً منفی - نامشروع بودن مدرنیته</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Race Animation Section -->
+        <div id="race" class="content-section">
+            <h2>🏃 حکایت مسابقه خرگوش و خارپشت</h2>
+            
+            <div class="info-card">
+                <h3>📚 تفسیر فلسفی</h3>
+                <p>این داستان (به روایت اشنادلباخ) کلید فهم نزاع مدرنیته و الهیات است:</p>
+                <ul>
+                    <li><strong>خرگوش 🐰:</strong> نماد <span class="badge primary">مدرنیته، علم و پیشرفت</span></li>
+                    <li><strong>خارپشت 🦔:</strong> نماد <span class="badge danger">الهیات و سنت</span></li>
+                    <li><strong>نکته کلیدی:</strong> خارپشت همسرش را در خط پایان می‌کارد تا هر بار که خرگوش می‌رسد، بگوید: «من زودتر اینجا بودم!»</li>
+                </ul>
+            </div>
+            
+            <div class="race-container">
+                <h3 style="text-align: center; margin-bottom: 30px;">🏁 شبیه‌سازی تعاملی مسابقه</h3>
+                
+                <div class="race-track">
+                    <div class="race-line"></div>
+                    <div class="race-line"></div>
+                    <div class="race-line"></div>
+                    <div class="racer rabbit">🐰</div>
+                    <div class="racer hedgehog-start">🦔</div>
+                    <div class="racer hedgehog-end">🦔</div>
+                </div>
+                
+                <button class="race-btn" onclick="startRace()">▶️ شروع مسابقه</button>
+                
+                <div class="race-message" id="raceMessage"></div>
+                
+                <div style="background: white; padding: 20px; border-radius: 15px; margin-top: 30px;">
+                    <h4 style="color: var(--primary); margin-bottom: 15px;">💡 نتیجه‌گیری</h4>
+                    <p>در این بازی، خرگوش (مدرنیته) هرگز نمی‌تواند برنده شود. هر دستاوردی که مدرنیته داشته باشد (حقوق بشر، تکنولوژی، رفاه)، الهیات ادعا می‌کند که از قبل در متون مقدس بوده است. <strong>مدرنیته نمی‌تواند از سایه الهیات فرار کند.</strong></p>
+                </div>
+            </div>
+            
+            <div class="info-card success">
+                <h3>🎭 حکایت فرعی: تالس و کنیزک تراکیایی</h3>
+                <p><strong>داستان:</strong> تالس (فیلسوف یونانی) که غرق در تماشای آسمان بود، در چاه افتاد. کنیزک به او خندید.</p>
+                <p><strong>تفسیر بلومبرگ:</strong> مدرنیته یعنی پایین آوردن سر از آسمان به زمین. انسان‌ها نباید آنقدر غرق «سوالات نهایی» (حقیقت مطلق، ذات خدا) شوند که «جلوی پایشان» (زندگی روزمره) را نبینند.</p>
+            </div>
+        </div>
+        
+        <!-- Concepts Section -->
+        <div id="concepts" class="content-section">
+            <h2>🧩 مفاهیم کلیدی (کارت‌های تعاملی)</h2>
+            <p>روی هر کارت کلیک کنید تا تعریف آن را ببینید:</p>
+            
+            <div class="flashcards-grid">
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            مشروعیت<br>(Legitimacy)
+                        </div>
+                        <div class="flashcard-back">
+                            <strong>چرا نه حقانیت؟</strong><br>
+                            مشروعیت به «تبار و نسب» اشاره دارد (حلال‌زادگی)، اما حقانیت فقط به درستی/نادرستی. لویت می‌گوید مدرنیته «حرام‌زاده» است!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            تز غصب<br>(Usurpation Thesis)
+                        </div>
+                        <div class="flashcard-back">
+                            ادعای منتقدان که مدرنیته مفاهیم الهیاتی را دزدیده و فقط برچسب آن‌ها را عوض کرده است. مثل غصب اموال کلیسا، اما این‌بار غصب ایده‌ها!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            سکولاریزاسیون<br>(Secularization)
+                        </div>
+                        <div class="flashcard-back">
+                            تبدیل مفاهیم آسمانی (لاهوت) به زمینی (ناسوت). مثلاً تبدیل «ملکوت خدا» به «جامعه بی‌طبقه» مارکس.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            زمان خطی<br>(Linear Time)
+                        </div>
+                        <div class="flashcard-back">
+                            برخلاف زمان چرخه‌ای یونان، مسیحیت زمان را خط می‌داند که از «گناه اولیه» شروع و به «رستگاری» ختم می‌شود. مدرنیته این ساختار را دزدیده است.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            ناخودآیینی<br>(Heteronomy)
+                        </div>
+                        <div class="flashcard-back">
+                            مدرنیته ادعا می‌کند «خودآیین» است (قانون را از خودش می‌گیرد)، اما منتقدان می‌گویند مدرنیته «ناخودآیین» است و قانونش را از الهیات گرفته است.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            Saeculum<br>(سایکلوم)
+                        </div>
+                        <div class="flashcard-back">
+                            <strong>معادل:</strong> دار فانی (اسلام)<br>
+                            در مسیحیت، این جهان فانی و بی‌ارزش است. فقط آسمان جاودانه است. ریشه کلمه «سکولار» همین است.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h2>📊 جدول مقایسه‌ای: تحول مفهوم زمان</h2>
+            
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>معیار</th>
+                            <th>یونان باستان</th>
+                            <th>مسیحیت</th>
+                            <th>مدرنیته</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>شکل زمان</strong></td>
+                            <td>دایره‌ای (Cyclical)</td>
+                            <td>خطی (Linear)</td>
+                            <td>خطی (به سمت پیشرفت)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>جایگاه جهان</strong></td>
+                            <td>جاودانه و با ارزش</td>
+                            <td>فانی (Saeculum) و بی‌ارزش</td>
+                            <td>محل تحقق اهداف بشر</td>
+                        </tr>
+                        <tr>
+                            <td><strong>هدف تاریخ</strong></td>
+                            <td>ندارد (چرخه تکراری)</td>
+                            <td>رستگاری در آسمان</td>
+                            <td>آرمان‌شهر در زمین</td>
+                        </tr>
+                        <tr>
+                            <td><strong>رخداد تازه</strong></td>
+                            <td>❌ ناممکن (همه چیز تکرار)</td>
+                            <td>✅ ممکن (ظهور مسیح)</td>
+                            <td>✅ ممکن (انقلاب‌ها)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>اتهام منتقدان</strong></td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>دزدی ساختار خطی الهیات!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h2>🧮 معادله سکولاریزاسیون</h2>
+            
+            <div class="equation-box">
+                <p style="margin-bottom: 20px;">فرمول اساسی منتقدان:</p>
+                <div class="equation">
+                    <span class="equation-var">X</span> مدرن = صورت سکولارشده‌ی <span class="equation-var">Y</span> الهیاتی
+                </div>
+                
+                <div style="text-align: right; margin-top: 30px;">
+                    <h3 style="text-align: center; margin-bottom: 20px;">نمونه‌ها:</h3>
+                    <div class="equation">جامعه بی‌طبقه (مارکس) = ملکوت خدا (انجیل)</div>
+                    <div class="equation">وضعیت اضطراری (اشمیت) = معجزه (الهیات)</div>
+                    <div class="equation">سوژه مدرن (دکارت) = خدای قادر مطلق</div>
+                    <div class="equation">اخلاق کار (وبر) = زهد مسیحی</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Exam Notes Section -->
+        <div id="exam" class="content-section">
+            <h2>📝 نکات کلیدی امتحانی</h2>
+            
+            <div class="info-card danger">
+                <h3>🎯 تاریخ‌های مهم (حفظ شود!)</h3>
+                <ul>
+                    <li><strong>۱۶۴۸:</strong> صلح وستفالی (شروع سلب مالکیت اموال کلیسا)</li>
+                    <li><strong>۱۸۰۳:</strong> حمله ناپلئون و اوج سکولاریزاسیون حقوقی</li>
+                    <li><strong>قرن ۱۶:</strong> اولین کاربرد واژه سکولاریزاسیون (معنای مثبت)</li>
+                </ul>
+            </div>
+            
+            <div class="info-card warning">
+                <h3>👥 متفکران و نقش‌ها</h3>
+                <ul>
+                    <li><strong>هانس بلومبرگ:</strong> مدافع مشروعیت مدرنیته</li>
+                    <li><strong>کارل لویت:</strong> فلسفه پیشرفت = آخرت‌شناسی سکولار</li>
+                    <li><strong>کارل اشمیت:</strong> مفاهیم سیاسی = الهیات سکولار</li>
+                    <li><strong>مایکل گیلسپی:</strong> سوژه مدرن = خدای نومینالیستی</li>
+                    <li><strong>ماکس وبر:</strong> پدر ناخواسته بحث (اخلاق پروتستانی)</li>
+                    <li><strong>هرمان لوبه:</strong> تعریف‌کننده سکولاریزاسیون حقوقی</li>
+                </ul>
+            </div>
+            
+            <div class="info-card success">
+                <h3>🔑 تعاریف دقیق</h3>
+                <ul>
+                    <li><strong>مشروعیت (Legitimacy):</strong> نه فقط درستی، بلکه «حلال‌زادگی» و داشتن ریشه قانونی</li>
+                    <li><strong>تز غصب:</strong> ادعا که مدرنیته مفاهیم فکری الهیات را دزدیده است</li>
+                    <li><strong>افسون‌زدایی (Disenchantment):</strong> سلبی - حذف جادو</li>
+                    <li><strong>سکولاریزاسیون:</strong> ایجابی - دادن معنای جدید زمینی</li>
+                    <li><strong>لائیسیزاسیون:</strong> جدایی دین و سیاست (فرانسوی)</li>
+                    <li><strong>سکولاریزاسیون:</strong> رابطه زمین و آسمان (آلمانی)</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3>⚠️ اشتباهات رایج</h3>
+                <ul>
+                    <li>❌ لئو اشتراوس و هانا آرنت در این دسته‌بندی نیستند (چون الهیات را خاستگاه نمی‌دانند)</li>
+                    <li>❌ سکولاریزاسیون همیشه منفی نبوده (در ابتدا مثبت بود)</li>
+                    <li>❌ وبر قصد حمله به مدرنیته نداشت (رویکرد خنثی)</li>
+                    <li>❌ بلومبرگ منکر ارتباط تاریخی با الهیات نیست (فقط می‌گوید مدرنیته غصب نکرده)</li>
+                </ul>
+            </div>
+            
+            <div class="info-card warning">
+                <h3>📚 یک پاراگراف برای امتحان (خلاصه کل جلسه)</h3>
+                <p style="background: white; padding: 20px; border-radius: 10px; line-height: 2;">
+                    پس از فجایع قرن بیستم، متفکرانی چون <strong>لویت</strong> و <strong>اشمیت</strong> مدرنیته را «نامشروع» دانستند و گفتند مدرنیته مفاهیم الهیاتی را <strong>غصب</strong> کرده است (<strong>تز غصب</strong>). آن‌ها بر اساس مفهوم <strong>سکولاریزاسیون</strong> (که از معنای مثبت کلیسایی قرن ۱۶ تا غصب اموال در ۱۸۰۳ تحول یافت) ادعا کردند هر چیزی در مدرنیته (فلسفه پیشرفت، دولت، سوژه) صورت سکولار الهیات است. <strong>هانس بلومبرگ</strong> تنها کسی است که در برابر این جریان می‌ایستد تا ثابت کند مدرنیته می‌تواند <strong>خودآیین</strong> و مشروع باشد.
+                </p>
+            </div>
+            
+            <div class="info-card danger">
+                <h3>💡 نکته طلایی برای شب امتحان</h3>
+                <p>حکایت <strong>خرگوش و خارپشت</strong> را فراموش نکنید! این کلید فهم کل دعوا است: خرگوش (مدرنیته) هر چقدر بدود، خارپشت (الهیات) در خط پایان منتظر است و می‌گوید «من زودتر اینجا بودم». این یعنی الهیات ادعا می‌کند همه دستاوردهای مدرن از قبل در متون مقدس بوده‌اند.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>✨ تهیه شده برای دانشجویان عزیز | جلسه اول از هشت جلسه</p>
+            <p style="margin-top: 10px; color: var(--gray); font-size: 0.9rem;">« آیا مدرنیته می‌تواند روی پای خود بایستد؟ »</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Tab Switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const contentSections = document.querySelectorAll('.content-section');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTab = btn.getAttribute('data-tab');
+                
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === targetTab) {
+                        section.classList.add('active');
+                    }
+                });
+            });
+        });
+        
+        // Race Animation
+        let raceStarted = false;
+        
+        function startRace() {
+            if (raceStarted) return;
+            raceStarted = true;
+            
+            const rabbit = document.querySelector('.rabbit');
+            const hedgehogEnd = document.querySelector('.hedgehog-end');
+            const message = document.getElementById('raceMessage');
+            
+            message.textContent = '🏃 مسابقه شروع شد!';
+            
+            // Move rabbit
+            setTimeout(() => {
+                rabbit.style.right = '70%';
+                message.textContent = '🐰 خرگوش در حال دویدن...';
+            }, 500);
+            
+            setTimeout(() => {
+                rabbit.style.right = '85%';
+                message.textContent = '🐰 خرگوش به خط پایان نزدیک می‌شود...';
+            }, 1500);
+            
+            // Show hedgehog at finish
+            setTimeout(() => {
+                hedgehogEnd.classList.add('visible');
+                message.innerHTML = '🦔 خارپشت: «من که خیلی وقت است اینجا هستم!»<br><strong style="color: var(--danger);">⚠️ الهیات همیشه در پایان راه است!</strong>';
+            }, 2300);
+            
+            // Reset
+            setTimeout(() => {
+                rabbit.style.right = '10%';
+                hedgehogEnd.classList.remove('visible');
+                message.textContent = '';
+                raceStarted = false;
+            }, 5000);
+        }
+        
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.timeline-item, .info-card, .flashcard').forEach(el => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
